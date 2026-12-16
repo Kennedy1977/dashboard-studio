@@ -85,3 +85,31 @@ document.querySelectorAll('[data-tabs]').forEach((component) => {
     });
   });
 });
+
+// Configure each gate component independently with data-steps and data-current.
+document.querySelectorAll('[data-stepper]').forEach((component) => {
+  const countControl = component.querySelector('[data-step-count]');
+  const currentControl = component.querySelector('[data-current-step]');
+  let count = Math.max(3, Math.min(8, Number(component.dataset.steps) || 5));
+  let current = Math.max(1, Math.min(count, Number(component.dataset.current) || 3));
+  const render = () => {
+    countControl.value = String(count);
+    currentControl.innerHTML = Array.from({ length: count }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+    currentControl.value = String(current);
+    component.querySelector('[data-step-track]').innerHTML = Array.from({ length: count }, (_, i) => {
+      const step = i + 1;
+      return `<li class="gate-step ${step < current ? 'complete' : step === current ? 'current' : ''}"${step === current ? ' aria-current="step"' : ''}><span class="gate-number">${step}</span><span class="gate-label">Step ${step}</span><span class="sr-only">${step < current ? 'Complete' : step === current ? 'In progress' : 'Upcoming'}</span></li>`;
+    }).join('');
+    component.querySelector('[data-step-summary]').textContent = `Step ${current} of ${count}`;
+    component.querySelector('[data-step-status]').textContent = `${current - 1} of ${count} stages complete`;
+    component.querySelector('[data-step-back]').disabled = current === 1;
+    component.querySelector('[data-step-next]').disabled = current === count;
+    component.dataset.steps = count;
+    component.dataset.current = current;
+  };
+  countControl.addEventListener('change', () => { count = Number(countControl.value); current = Math.min(current, count); render(); });
+  currentControl.addEventListener('change', () => { current = Number(currentControl.value); render(); });
+  component.querySelector('[data-step-back]').addEventListener('click', () => { current = Math.max(1, current - 1); render(); });
+  component.querySelector('[data-step-next]').addEventListener('click', () => { current = Math.min(count, current + 1); render(); });
+  render();
+});

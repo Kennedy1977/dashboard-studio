@@ -248,3 +248,7 @@ Open `index.html` for the visual demo. The demo is intentionally dependency-ligh
 ## Icons
 
 The dashboard uses [Lucide](https://lucide.dev/) icons. Lucide 0.468.0 is vendored in `vendor/lucide.min.js`, with its license alongside it, so icons load locally without a CDN request. Add `<i data-lucide="icon-name" aria-hidden="true"></i>` to a control; `app.js` initializes the SVG icons. Give icon-only buttons an accessible `aria-label`.
+
+## Workflow progress steps
+
+The widget library includes a numbered gate component styled to match Orbit charts. Set `data-steps="5"` and `data-current="3"` on `[data-stepper]` to configure its initial state (3–8 steps). The demo controls change the number of steps and active step; previous/next buttons advance the workflow. Completed, current and upcoming steps have distinct styles and accessible labels.
