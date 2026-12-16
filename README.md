@@ -244,3 +244,7 @@ This keeps filter controls, URL state, widgets and data adapters decoupled.
 ## Current project
 
 Open `index.html` for the visual demo. The demo is intentionally dependency-light: Tailwind CDN, inline SVG/CSS charts, GSAP motion and Lenis smooth scrolling. The architecture files are ES modules so they can be imported directly into any modern build tool.
+
+## Icons
+
+The dashboard uses [Lucide](https://lucide.dev/) icons. Lucide 0.468.0 is vendored in `vendor/lucide.min.js`, with its license alongside it, so icons load locally without a CDN request. Add `<i data-lucide="icon-name" aria-hidden="true"></i>` to a control; `app.js` initializes the SVG icons. Give icon-only buttons an accessible `aria-label`.
