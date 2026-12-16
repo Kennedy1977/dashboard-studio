@@ -8,10 +8,12 @@ You only need a browser and a local HTTP server.
 
 ```bash
 cd dashboard-studio
-python3 -m http.server 4173
+python3 serve.py
 ```
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173) in your browser. The written guide is at `/guide.html` and the live copyable widget examples are at `/guide-examples.html`.
+Open [http://127.0.0.1:4174](http://127.0.0.1:4174) in your browser. The written guide is at `/guide.html` and the live copyable widget examples are at `/guide-examples.html`.
+
+The local server disables browser caching so HTML, CSS and JavaScript changes appear on refresh.
 
 The dashboard uses CDN versions of Tailwind CSS, GSAP and Lenis, so no install step is required for the demo.
 
