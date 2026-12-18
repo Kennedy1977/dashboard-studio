@@ -113,3 +113,61 @@ document.querySelectorAll('[data-stepper]').forEach((component) => {
   component.querySelector('[data-step-next]').addEventListener('click', () => { current = Math.min(count, current + 1); render(); });
   render();
 });
+
+// File metadata demo: tags stay local to each widget instance.
+document.querySelectorAll('[data-file-tags]').forEach((widget) => {
+  const files = [
+    { name: 'Brand guidelines.pdf', type: 'PDF', size: '2.4 MB', tags: ['Design', 'Approved'] },
+    { name: 'Invoice December.xlsx', type: 'XLSX', size: '184 KB', tags: ['Invoice', 'Finance'] },
+    { name: 'Homepage mockup.png', type: 'PNG', size: '3.1 MB', tags: ['Design', 'Draft'] }
+  ];
+  const list = widget.querySelector('[data-file-list]');
+  const filter = widget.querySelector('[data-file-filter]');
+  const message = widget.querySelector('[data-file-message]');
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const render = () => {
+    const selected = filter.value;
+    const tags = [...new Set(files.flatMap(file => file.tags))].sort();
+    filter.replaceChildren(new Option('All files', ''), ...tags.map(tag => new Option(tag, tag)));
+    filter.value = tags.includes(selected) ? selected : '';
+    list.replaceChildren();
+    const visible = files.filter(file => !filter.value || file.tags.includes(filter.value));
+    visible.forEach(file => {
+      const row = make('div', 'file-row');
+      const heading = make('div', 'file-heading');
+      heading.append(make('span', 'file-type', file.type), make('strong', 'file-name', file.name), make('span', 'file-size', file.size));
+      const chips = make('div', 'file-tags');
+      file.tags.forEach((tag, index) => {
+        const chip = make('span', `file-tag file-tag-${index % 3}`);
+        const remove = make('button', 'file-tag-remove', '×');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', `Remove ${tag} tag from ${file.name}`);
+        remove.addEventListener('click', () => { file.tags = file.tags.filter(value => value !== tag); render(); message.textContent = `Removed ${tag} from ${file.name}.`; filter.focus(); });
+        chip.append(make('span', '', tag), remove); chips.append(chip);
+      });
+      const form = make('form', 'file-tag-form');
+      const input = make('input', 'input');
+      input.placeholder = 'New tag'; input.maxLength = 24; input.required = true;
+      input.setAttribute('aria-label', `New tag for ${file.name}`);
+      const add = make('button', 'file-tag-add', '+ Add tag'); add.type = 'submit';
+      form.append(input, add);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const tag = input.value.trim();
+        if (!tag) { input.focus(); return; }
+        if (file.tags.some(value => value.toLowerCase() === tag.toLowerCase())) { message.textContent = `${file.name} already has that tag.`; return; }
+        file.tags.push(tag); render(); message.textContent = `Added ${tag} to ${file.name}.`;
+        list.querySelectorAll('input')[visible.indexOf(file)]?.focus();
+      });
+      row.append(heading, chips, form); list.append(row);
+    });
+    message.textContent = visible.length ? `${visible.length} ${visible.length === 1 ? 'file' : 'files'} shown` : 'No files match this tag.';
+  };
+  filter.addEventListener('change', render);
+  render();
+});
