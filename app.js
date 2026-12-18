@@ -171,3 +171,45 @@ document.querySelectorAll('[data-file-tags]').forEach((widget) => {
   filter.addEventListener('change', render);
   render();
 });
+
+// Category tag cloud: a single selection filters a local article catalogue.
+document.querySelectorAll('[data-category-cloud]').forEach((widget) => {
+  const categories = ['Apple', 'Audio', 'Design', 'Featured', 'Gadgets', 'Google', 'Internet', 'Cameras', 'Linux', 'Microsoft', 'Mobile', 'Monitors', 'Reviews', 'Retro', 'Robotics', 'Software', 'Solar', 'Sony', 'TV', 'DIY', 'USB', 'Video', 'Games', 'Windows', 'Photography and creative inspiration', 'Productivity tools for small teams'];
+  const articles = categories.map((category, index) => ({
+    title: `${category}: ideas, news & inspiration`,
+    categories: [category, categories[(index + 3) % categories.length]]
+  }));
+  const buttons = widget.querySelector('[data-category-buttons]');
+  const results = widget.querySelector('[data-category-results]');
+  let selected = '';
+  const render = () => {
+    buttons.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === selected)));
+    const matching = articles.filter(article => !selected || article.categories.includes(selected));
+    results.replaceChildren(...matching.slice(0, 3).map(article => {
+      const row = document.createElement('li');
+      const title = document.createElement('strong'); title.textContent = article.title;
+      const meta = document.createElement('span'); meta.textContent = article.categories.join(' / ');
+      row.append(title, meta); return row;
+    }));
+    widget.querySelector('[data-category-heading]').textContent = selected || 'All articles';
+    widget.querySelector('[data-category-status]').textContent = `${matching.length} articles${matching.length > 3 ? ' · showing the first 3' : ''}`;
+    widget.querySelector('[data-category-reset]').disabled = !selected;
+  };
+  categories.forEach((category, index) => {
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = `category-pill category-tone-${index % 3}`;
+    button.dataset.category = category;
+    button.title = category;
+    button.setAttribute('aria-label', category);
+    const icon = document.createElement('i');
+    icon.dataset.lucide = ({ Audio: 'headphones', Design: 'palette', Featured: 'star', Cameras: 'camera', Mobile: 'smartphone', Software: 'code', Games: 'gamepad-2', Video: 'video', Monitors: 'monitor' })[category] || 'tag';
+    icon.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span'); label.className = 'category-label'; label.textContent = category;
+    button.append(icon, label);
+    button.addEventListener('click', () => { selected = selected === category ? '' : category; render(); });
+    buttons.append(button);
+  });
+  window.lucide?.createIcons();
+  widget.querySelector('[data-category-reset]').addEventListener('click', () => { selected = ''; render(); });
+  render();
+});

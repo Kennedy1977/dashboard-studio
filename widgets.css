@@ -97,3 +97,25 @@
 .dark-mode .file-tag-1{background:#153c33;color:#83dbc2}.dark-mode .file-tag-2{background:#193449;color:#91cfff}
 .dark-mode .file-tag-form input{background:#22252c;border-color:var(--line);color:#eee}
 .file-widget button:focus-visible,.file-widget input:focus-visible,.file-widget select:focus-visible{outline:3px solid #b8abff;outline-offset:2px}
+
+/* Wrapping category cloud, inspired by the supplied pill filter reference. */
+.category-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.category-pill{border:1px solid transparent;border-radius:99px;padding:8px 12px;background:#f0f1f4;color:#707785;font:600 10px/1.3 'DM Sans',sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.category-tone-1{background:#e5e7ed;color:#5e6573}.category-tone-2{background:#d9dde6;color:#4c5463}
+.category-pill:hover{background:#e6dfff;color:#674bdc}
+.category-pill[aria-pressed=true]{background:#7357ff;color:#fff;border-color:#7357ff}
+.category-results{border-top:1px solid var(--line);padding-top:16px}
+.category-result-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+.category-reset{border:0;background:none;color:#7357ff;font-size:11px;cursor:pointer}.category-reset:disabled{color:#9399a5;cursor:default}
+.category-results ul{list-style:none;margin:8px 0 0;padding:0}
+.category-results li{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.category-results li strong{font-size:12px;font-weight:500}.category-results li span{font-size:10px;color:#9399a5}
+.category-widget button:focus-visible{outline:3px solid #b8abff;outline-offset:3px}
+.dark-mode .category-pill{background:#272a33;color:#bdc2cd}.dark-mode .category-tone-1{background:#303440}.dark-mode .category-tone-2{background:#3a3e4b}
+.dark-mode .category-pill:hover{background:#40345e;color:#ded6ff}.dark-mode .category-pill[aria-pressed=true]{background:#7357ff;color:#fff}
+@media(prefers-reduced-motion:reduce){.category-pill{transition:none}}
+
+.category-widget{min-width:0}
+.category-pill{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:min(100%,240px)}
+.category-pill .lucide{width:14px;height:14px;flex-shrink:0}
+.category-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
